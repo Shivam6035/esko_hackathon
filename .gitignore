@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime artifacts
+storage/*.sqlite
+storage/*.sqlite-shm
+storage/*.sqlite-wal
+storage/crops/*
+storage/exports/*
+!storage/crops/.gitkeep
+!storage/exports/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
