@@ -12,15 +12,38 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+# import os
+# import streamlit as st
+
+# try:
+#     for _k, _v in st.secrets.items():
+#         if isinstance(_v, str) and _k not in os.environ:
+#             os.environ[_k] = _v
+# except Exception:
+#     pass
+
 import os
 import streamlit as st
 
-try:
-    for _k, _v in st.secrets.items():
-        if isinstance(_v, str) and _k not in os.environ:
-            os.environ[_k] = _v
-except Exception:
-    pass
+def _sync_streamlit_secrets() -> list[str]:
+    found_keys: list[str] = []
+    try:
+        for _k, _v in st.secrets.items():
+            if isinstance(_v, str):
+                found_keys.append(_k)
+                if _v.strip():
+                    os.environ[_k] = _v.strip()
+            elif hasattr(_v, "items"):
+                for _nk, _nv in _v.items():
+                    if isinstance(_nv, str):
+                        found_keys.append(f"{_k}.{_nk}")
+                        if _nv.strip():
+                            os.environ[_nk] = _nv.strip()
+    except Exception:
+        pass
+    return found_keys
+
+_SYNCED_SECRET_KEYS = _sync_streamlit_secrets()
 from PIL import Image, ImageDraw
 
 from app.components.artwork_viewer import render_artwork_viewer
