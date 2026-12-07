@@ -172,7 +172,7 @@ packaging-brief-assistant/
 ├── scripts/
 │   └── run_cli_smoke.py              # Headless dual-interrupt CLI runner (--mock-ingest / --auto)
 └── tests/
-    ├── test_ingestion.py             # 10 tests: PDF/PNG crop, bbox snapping, email grams
+    ├── test_ingestion.py             # 10 tests: PDF/PNG  crop, bbox snapping, email grams
     ├── test_cpg_rules.py             # 7 tests: all 8 CPG rules & aligner conflict traps
     ├── test_graph_hitl.py            # 5 tests: Interrupt 1/2, Reject-to-Lock, SQLite recovery
     └── test_exporter.py              # 5 tests: ReportLab PDF, embedded crops, XML escaping
