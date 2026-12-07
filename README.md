@@ -119,7 +119,7 @@ LLMs handle fuzzy visual layout; pure Python enforces every non-negotiable packa
 
 Compiled in `src/graph/workflow.py` with `SqliteSaver` (`storage/brief_state.sqlite`) and an explicit `JsonPlusSerializer` msgpack allowlist (`ALLOWED_MSGPACK_MODULES`) compatible with `LANGGRAPH_STRICT_MSGPACK=true`:
 
-* **Interrupt 1 (`human_qa_interrupt`):** Pauses with zero pre-interrupt side effects whenever conflicts or missing regulated specs exist (automatically bypassed if an email produces zero open questions). Resumes via `Command(resume=QAResumeInput)`.
+* **Interrupt 1 (`human_qa_interrupt`):** Pauses with zero pre-interrupt side effects whenever conflicts or missing regulated specs exist (automatically bypassed if an email produces zero open questions). Resumes  via `Command(resume=QAResumeInput)`.
 * **Interrupt 2 (`hitl_brief_review`):** Pauses on the drafted 6-column brief for row-by-row **Accept / Edit / Reject** review.
   * **Loop safety:** Cannot finalize while any row remains `pending` or `finalize_now=False`—routes cleanly back via conditional edge instead of an unsafe `while` loop.
   * **Reject → Do-Not-Change Sync:** Clicking **Reject** removes the row from active agency changes and automatically appends that element to the **Do Not Change** manifest with the brand manager's rejection rationale (highlighted in amber in both the Streamlit UI and exported ReportLab PDF).
