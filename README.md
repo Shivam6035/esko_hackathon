@@ -253,7 +253,7 @@ All 27 tests execute **100% offline with zero API calls** using isolated `tmp_pa
 
 ---
 
-## Agency Deliverable Format
+## Agency Deliverable Format:
 
 Every finalized export strictly enforces the required 6-column revision table plus a separate grounded **Do Not Change** manifest:
 
